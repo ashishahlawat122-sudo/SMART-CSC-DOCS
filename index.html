@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART CSC DOCS</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <h1><img src="images/logo.png" alt="SMART CSC DOCS logo" class="brand-logo">SMART CSC DOCS <span class="tag">दस्तावेज़ सूची</span></h1>
+      <p>अपनी सेवा चुनें — ज़रूरी दस्तावेज़ों की पूरी लिस्ट तुरंत सामने आ जाएगी।</p>
+    </div>
+    <div class="admin-controls">
+      <button class="iconbtn" id="adminBtn">🔒 Admin</button>
+    </div>
+  </header>
+
+  <div class="searchbar">
+    <input id="search" type="text" placeholder="सेवा खोजें… जैसे: पैन कार्ड, वोटर कार्ड, पासपोर्ट" autocomplete="off">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  </div>
+
+  <div class="admin-strip" id="adminStrip">
+    <div class="left">🔓 एडमिन मोड चालू</div>
+    <div class="right">
+      <button class="mini-btn" id="addServiceBtn">+ नई सेवा जोड़ें</button>
+      <button class="mini-btn" id="exportBtn">⬇ अपडेटेड फाइल डाउनलोड करें</button>
+      <button class="mini-btn danger" id="resetBtn">डिफ़ॉल्ट पर रीसेट</button>
+      <button class="mini-btn" id="logoutBtn">लॉगआउट</button>
+    </div>
+  </div>
+
+  <main class="board">
+    <nav class="indexcol" id="indexcol" aria-label="सेवाओं की सूची"></nav>
+    <section class="slipzone" id="slipzone">
+      <div class="empty-state">
+        <div><span class="big">कोई सेवा चुनें</span>बाईं तरफ की सूची में से टैप करके देखें कि उसमें कौन-कौन से दस्तावेज़ लगेंगे</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">SMART CSC DOCS</footer>
+</div>
+
+<!-- Password modal -->
+<div class="overlay" id="pwOverlay">
+  <div class="modal">
+    <h3>एडमिन लॉगिन</h3>
+    <p class="sub">सेवा/दस्तावेज़ अपडेट या नई सेवा जोड़ने के लिए पासवर्ड डालें</p>
+    <div class="field">
+      <label>पासवर्ड</label>
+      <input type="password" id="pwInput" placeholder="••••••">
+    </div>
+    <div class="modal-error" id="pwError">गलत पासवर्ड।</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="pwCancel">रद्द करें</button>
+      <button class="btn btn-primary" id="pwSubmit">लॉगिन करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Wrong-password contact popup -->
+<div class="overlay" id="contactOverlay">
+  <div class="modal">
+    <h3>गलत पासवर्ड</h3>
+    <p class="sub">आपके पास एडिट करने की अनुमति नहीं है।</p>
+    <div class="contact-box">
+      कोई भी सेवा या दस्तावेज़ अपडेट/जोड़ना है तो कृपया <b>ASHISH</b> से संपर्क करें।
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="contactClose">ठीक है</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add/Edit service modal -->
+<div class="overlay" id="editOverlay">
+  <div class="modal wide">
+    <h3 id="editModalTitle">सेवा जोड़ें</h3>
+    <p class="sub">हर दस्तावेज़ नई लाइन में लिखें</p>
+    <div class="field">
+      <label>सेवा नंबर (Number)</label>
+      <input type="text" id="f_num" placeholder="जैसे: 31">
+    </div>
+    <div class="field">
+      <label>शीर्षक (Hindi title)</label>
+      <input type="text" id="f_title" placeholder="जैसे: राशन कार्ड">
+    </div>
+    <div class="field">
+      <label>उप-शीर्षक (English/short note)</label>
+      <input type="text" id="f_sub" placeholder="जैसे: Ration Card">
+    </div>
+    <div class="field">
+      <label>PDF फ़ाइल नाम (slug — बिना स्पेस)</label>
+      <input type="text" id="f_slug" placeholder="जैसे: Ration-Card">
+      <div class="field-hint">PDF फाइल का नाम बनेगा: [नंबर]-[slug].pdf — pdfs फोल्डर में यही नाम रखें</div>
+    </div>
+    <div class="field">
+      <label>आवश्यक दस्तावेज़ (हर लाइन में एक)</label>
+      <textarea id="f_docs" placeholder="आधार कार्ड&#10;पासपोर्ट साइज फोटो"></textarea>
+    </div>
+    <div class="field">
+      <label>नोट (वैकल्पिक)</label>
+      <textarea id="f_note" placeholder="कोई खास जानकारी हो तो यहाँ लिखें" style="min-height:60px;"></textarea>
+    </div>
+    <div class="modal-error" id="editError"></div>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="deleteBtn" style="display:none;">सेवा हटाएं</button>
+      <button class="btn btn-ghost" id="editCancel">रद्द करें</button>
+      <button class="btn btn-primary" id="editSave">सेव करें</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
